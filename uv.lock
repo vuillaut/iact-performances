@@ -732,6 +732,7 @@ extract = [
     { name = "uproot" },
 ]
 site = [
+    { name = "matplotlib" },
     { name = "tomli-w" },
     { name = "zensical" },
 ]
@@ -749,6 +750,7 @@ dev = [
     { name = "uproot" },
 ]
 docs = [
+    { name = "matplotlib" },
     { name = "tomli-w" },
     { name = "zensical" },
 ]
@@ -756,6 +758,7 @@ docs = [
 [package.metadata]
 requires-dist = [
     { name = "astropy", specifier = ">=6.0" },
+    { name = "matplotlib", marker = "extra == 'site'", specifier = ">=3.8" },
     { name = "numpy", specifier = ">=2.0" },
     { name = "pydantic", specifier = ">=2.6" },
     { name = "pypdf", marker = "extra == 'extract'", specifier = ">=5" },
@@ -780,6 +783,7 @@ dev = [
     { name = "uproot", specifier = ">=5.0" },
 ]
 docs = [
+    { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "tomli-w", specifier = ">=1.0" },
     { name = "zensical", specifier = ">=0.1.3" },
 ]

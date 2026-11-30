@@ -10,6 +10,8 @@ and the record files. Then
 
 from __future__ import annotations
 
+import contextlib
+import re
 import shutil
 from collections import Counter
 from importlib import resources
@@ -27,9 +29,17 @@ USER_GUIDE = [
     ("Plot a curve", "how-to/plot.md"),
     ("Convert Crab units", "how-to/crab-units.md"),
     ("Compare results fairly", "how-to/compare.md"),
+    ("Draw the CTAO sensitivity comparison", "how-to/sensitivity-comparison.md"),
     ("Cite a value", "how-to/cite.md"),
     ("Use the data without the library", "how-to/without-python.md"),
 ]
+
+#: Guide pages whose Python examples run at build time: the figures they save
+#: land next to the page, which shows them. Figures are not committed (the
+#: repository refuses image files), so the build makes them from the records.
+PAGES_WITH_FIGURES = ["how-to/sensitivity-comparison.md"]
+
+_PYTHON_BLOCK = re.compile(r"^```python\n(.*?)^```", re.S | re.M)
 
 #: Curves selected when the comparison page opens without a shared link.
 DEFAULT_CURVES = [
@@ -297,8 +307,27 @@ def _user_guide(root: Path, docs: Path) -> None:
             continue
         (folder / page).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, folder / page)
+        if page in PAGES_WITH_FIGURES:
+            _run_examples(folder / page)
     folder.mkdir(exist_ok=True)
     (folder / "api.md").write_text(api_reference())
+
+
+def _run_examples(page: Path) -> None:
+    """Run the Python blocks of ``page`` in its folder, so its figures land beside it."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    blocks = _PYTHON_BLOCK.findall(page.read_text())
+    if not blocks:  # a page listed here must have something to run
+        raise ValueError(f"{page.name} has no Python block to run")
+    namespace: dict = {}
+    with contextlib.chdir(page.parent), contextlib.redirect_stdout(None):
+        for i, code in enumerate(blocks):
+            exec(compile(code, f"{page.name}[block {i}]", "exec"), namespace)
+    plt.close("all")
 
 
 def _user_nav(root: Path) -> list[dict]:
