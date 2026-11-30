@@ -95,13 +95,19 @@ way to see what a query returned:
 db.summary(db.query(instrument="magic", quantity="sensitivity")).pprint(max_width=-1)
 ```
 
-To see what values the filters accept, list the identifiers:
+To see what values the filters accept, print the overview tables. Each has
+one row per entry, its identifier first and its number of records last:
 
 ```python
-print(sorted(db.instruments))
-print(sorted(db.analyses))
-print([c.id for c in db.instruments["ctao"].configurations])
+db.sources_table().pprint(max_width=-1)
+db.instruments_table().pprint(max_width=-1)  # with the configuration ids
+db.analyses_table().pprint(max_width=-1)
+db.crab_spectra_table().pprint(max_width=-1)
 ```
+
+They leave out the long fields. For the full entry, index the mapping:
+`db.sources[slug]` has the title, authors, DOI and notes, and
+`db.instruments["ctao"].configurations` describes each configuration.
 
 The same listing is available from the shell:
 

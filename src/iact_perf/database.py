@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -199,6 +200,84 @@ class Database:
         names = list(rows[0]) if rows else ["source", "record"]
         return Table(rows=rows, names=names) if rows else Table(names=names)
 
+    def sources_table(self) -> Table:
+        """One row per source: slug, year, authors, type, instruments, record count, link.
+
+        The link is the DOI as a URL, or the source URL when there is no DOI.
+
+        The full entry (title, author list, DOI, notes) is ``db.sources[slug]``.
+        """
+        counts = Counter(rec.source for rec in self.records)
+        rows = [
+            {
+                "slug": slug,
+                "year": s.year,
+                "authors": _short_authors(s.authors),
+                "type": s.source_type,
+                "refereed": s.refereed,
+                "instruments": ", ".join(s.instruments),
+                "records": counts.get(slug, 0),
+                "superseded_by": s.superseded_by or "",
+                "url": f"https://doi.org/{s.doi}" if s.doi else s.url,
+            }
+            for slug, s in self.sources.items()
+        ]
+        return _table(rows, ["slug", "year", "authors", "type", "records"])
+
+    def instruments_table(self) -> Table:
+        """One row per instrument: id, name, type, site, configuration ids, record count.
+
+        The configurations in full are ``db.instruments[id].configurations``.
+        """
+        counts = Counter(rec.meta.instrument for rec in self.records)
+        rows = [
+            {
+                "id": i.id,
+                "name": i.name,
+                "type": i.type,
+                "site": i.site.name if i.site else "",
+                "configurations": ", ".join(c.id for c in i.configurations),
+                "records": counts.get(i.id, 0),
+            }
+            for i in self.instruments.values()
+        ]
+        return _table(rows, ["id", "name", "type", "records"])
+
+    def analyses_table(self) -> Table:
+        """One row per analysis: id, name, instruments it was used on, record count.
+
+        The description and references are ``db.analyses[id]``.
+        """
+        recs = {a: [r for r in self.records if r.meta.analysis == a] for a in self.analyses}
+        rows = [
+            {
+                "id": a.id,
+                "name": a.name,
+                "instruments": ", ".join(sorted({r.meta.instrument for r in recs[a.id]})),
+                "records": len(recs[a.id]),
+            }
+            for a in self.analyses.values()
+        ]
+        return _table(rows, ["id", "name", "records"])
+
+    def crab_spectra_table(self) -> Table:
+        """One row per Crab reference spectrum: id, model, index, record count.
+
+        The description and parameters in full are ``db.crab_spectra[id]``.
+        """
+        counts = Counter(rec.meta.crab_reference for rec in self.records)
+        rows = [
+            {
+                "id": s.id,
+                "model": s.model,
+                "index": s.index if s.index is not None else np.nan,
+                "curvature": s.curvature if s.curvature is not None else np.nan,
+                "records": counts.get(s.id, 0),
+            }
+            for s in self.crab_spectra.values()
+        ]
+        return _table(rows, ["id", "model", "records"])
+
 
 def load(root: Path | str | None = None) -> Database:
     """Load the whole database from ``root`` (default: the bundled data)."""
@@ -215,6 +294,25 @@ def load(root: Path | str | None = None) -> Database:
         crab_spectra={s.id: s for s in load_crab_spectra(root).spectra},
         analyses={a.id: a for a in load_analyses(root).analyses},
     )
+
+
+def _short_authors(authors: list[str]) -> str:
+    """'Holler, M.' -> 'Holler', 'Holler et al.' beyond two authors."""
+    names = [a.split(",")[0].strip() for a in authors if a.strip() != "et al."]
+    if len(names) > 2 or authors[-1].strip() == "et al.":
+        return f"{names[0]} et al."
+    return " & ".join(names)
+
+
+def _table(rows: list[dict], empty_names: list[str]) -> Table:
+    """A table of ``rows``, text columns aligned left so that ids read easily."""
+    if not rows:
+        return Table(names=empty_names)
+    table = Table(rows=rows, names=list(rows[0]))
+    for col in table.itercols():
+        if col.dtype.kind in "US":
+            col.format = "<"
+    return table
 
 
 def _match(actual, wanted) -> bool:
