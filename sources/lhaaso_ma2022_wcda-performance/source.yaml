@@ -1,0 +1,63 @@
+schema_version: "0.2"
+title: "Chapter 1 LHAASO Instruments and Detector technology"
+authors: ["Ma, X.-H.", "Bi, Y.-J.", "Cao, Z.", "et al."]
+year: 2022
+doi: 10.1088/1674-1137/ac3fa6
+arxiv: "1905.02773"
+source_type: article
+refereed: true
+instruments: [lhaaso]
+reproducible: true
+notes: >-
+  Chapter 1 of the LHAASO Science Book, 2021 edition (Chin. Phys. C 46,
+  030001), whose seven chapters are posted together as arXiv:1905.02773v4.
+  That e-print is a PDF only (no LaTeX); chapter 1 appears in it in its
+  published layout. extract.py reads page 16 of the arXiv PDF.
+
+  Extracted: Fig. 26 (WCDA), three of its four panels: the gamma-ray effective
+  area for four zenith ranges (0-15, 15-30, 30-45, 45-60 deg, upper edge
+  excluded), the gamma-ray energy resolution (Delta E/E) and the angular
+  resolution (Delta alpha), all versus primary (true) energy from simulations.
+  The book gives no definition of the two resolutions, no cuts, and no zenith
+  range for the resolutions; it does not say which PMT configuration of WCDA
+  the figure is for. Records use definition 'other' and leave those fields
+  unknown.
+
+  How the values are read. The publisher redrew the ROOT figure into the
+  page: markers are filled paths (circles as Bezier curves), and the tick
+  labels and legend texts are glyph outlines, not text. extract.py reads the
+  paths with iact_perf.extract.pagefigure; marker centres are the data
+  points. The tick labels and legend texts are typed in extract.py as
+  printed, and checked: each label must split the glyph row into words of its
+  number of characters, sit on a tick (0.5 pt), and the same glyph outline is
+  never typed as two characters (across the whole figure); the labelled ticks
+  must fit one axis to 0.05 pt and every other tick must lie on the 1-9 x 10^n
+  grid (log) or the tick step (linear) to 0.07 pt. The ticks of the original
+  plot are off their ideal positions by up to 0.06 pt (0.3-0.7 % of a value),
+  hence 3 significant digits.
+
+  Points: no marker lies outside the frames. Error bars are drawn on the
+  effective areas only where they exceed the marker (10-25 points per
+  series): not extracted. In the angular resolution panel 18 markers are
+  drawn on the same spot (0.314 TeV, 1.20 deg), kept once; the first six
+  points, from 0.314 to 0.336 TeV, all sit at 1.20 deg.
+
+  Not extracted: the Q factor panel (not a quantity of the schema); the proton
+  energy resolution (not a gamma-ray performance); Fig. 2, the KM2A effective
+  area, angular resolution, core resolution and energy resolution (four JPEG
+  bitmaps of about 240 x 220 pixels: lossy images, left for a decision by the
+  maintainers); the core position resolution of WCDA (not plotted).
+
+  Checks (run at every extraction): the glyph and tick checks above; the four
+  effective area series lie on one energy grid of 0.04 dex; the text (p. 10)
+  gives the angular resolution of the first pool as better than 0.2 deg at 10
+  TeV and 1.0 deg at 600 GeV, and the curve is below both; Chapter 3 Fig. 6
+  (WCDA effective areas for events with N_fit >= 10, tick labels written as
+  text) draws its 0-15 deg curve on the same energies, 1.14-1.16 times the
+  Fig. 26 curve at every point. This pins the decade of the typed y labels
+  (which the glyph check cannot), but the 15 % difference between the two
+  figures is not explained in the book. Chapter 3 also quotes "about 230 m2 at
+  50 GeV and 30,000 m2 at 1 TeV" for the area after its gamma/hadron selection
+  with 8 inch PMTs; the Fig. 26 0-15 deg curve is 5.3 times that at 1 TeV and
+  reaches 1e6 m2 at 100 TeV, more than the 78,000 m2 of the pools, so the
+  figure likely shows an area before that selection (not stated).

@@ -1,0 +1,110 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - {name: energy, unit: GeV, datatype: float64}
+# - {name: value, unit: m2, datatype: float64}
+# meta: !!omap
+# - iact_perf:
+#     analysis: lhaaso-design-mc
+#     conditions:
+#       analysis_details: LHAASO-WCDA design simulation; the Science Book does not describe the simulation, the event selection or the
+#         PMT configuration of this figure
+#       azimuth: unknown
+#       cuts: unknown
+#       moon: unknown
+#       offset: unknown
+#       zenith_range: [45 deg, 60 deg]
+#     configuration: wcda
+#     data_kind: monte_carlo
+#     definition: other
+#     energy_type: 'true'
+#     instrument: lhaaso
+#     label: LHAASO-WCDA gamma-ray effective area, zenith 45 deg to 60 deg (design MC)
+#     notes: 'The caption says the quantities vary ''with primary energy'', hence true energy. The figure plots log10(E/GeV); energy is
+#       10^x GeV. The source does not say which cuts the effective area includes (definition ''other''). Error bars are drawn only where
+#       they are larger than the marker: not extracted. The zenith range is the legend''s, with the upper edge excluded. Chapter 3 Fig.
+#       6 (WCDA effective area for events with N_fit >= 10, same zenith ranges and energies) draws its 0-15 deg curve 1.14-1.16 times
+#       the 0-15 deg curve of Fig. 26 at every point; the book does not explain the difference (the other zenith ranges were not compared).
+#       Chapter 3 also quotes ''about 30,000 m2 at 1 TeV'' for the effective area after its gamma/hadron selection with 8 inch PMTs; the
+#       0-15 deg curve is 5.3 times that at 1 TeV.'
+#     provenance: {location: 'Chapter 1, Fig. 26 (arXiv:1905.02773v4, page 16)', method: vector_figure, original_column: "Effective Area\
+#         \ [ m^2 ] vs log(E/GeV), upper left; legend 45\xB0\u2264\u03B8<60\xB0"}
+#     quantity: effective_area
+#     schema_version: '0.2'
+# schema: astropy-2.0
+energy value
+86.9 12.2
+95.7 14.1
+105.0 12.1
+138.0 28.3
+151.0 55.9
+166.0 44.3
+182.0 73.7
+200.0 34.1
+219.0 99.1
+240.0 69.3
+263.0 93.9
+288.0 68.6
+316.0 151.0
+347.0 273.0
+381.0 315.0
+417.0 152.0
+457.0 463.0
+501.0 304.0
+549.0 459.0
+601.0 923.0
+662.0 616.0
+725.0 991.0
+795.0 914.0
+871.0 1110.0
+954.0 799.0
+1050.0 2300.0
+1150.0 1960.0
+1260.0 3510.0
+1380.0 4160.0
+1510.0 3470.0
+1660.0 4350.0
+1820.0 5540.0
+1990.0 7440.0
+2180.0 8590.0
+2400.0 10900.0
+2630.0 13300.0
+2890.0 13000.0
+3160.0 19100.0
+3460.0 19400.0
+3800.0 21400.0
+4160.0 23600.0
+4580.0 24100.0
+5020.0 34100.0
+5500.0 29300.0
+6030.0 41900.0
+6600.0 42300.0
+7230.0 46300.0
+7930.0 53900.0
+8730.0 59500.0
+9560.0 75700.0
+10500.0 69300.0
+11500.0 76400.0
+12600.0 84300.0
+13800.0 89800.0
+15100.0 98200.0
+16600.0 105000.0
+18200.0 116000.0
+20000.0 125000.0
+21900.0 132000.0
+24000.0 146000.0
+26300.0 162000.0
+28800.0 162000.0
+31700.0 174000.0
+34700.0 196000.0
+38000.0 214000.0
+41700.0 224000.0
+45700.0 230000.0
+50000.0 247000.0
+54800.0 266000.0
+60400.0 290000.0
+66200.0 315000.0
+72500.0 309000.0
+79400.0 347000.0
+87000.0 360000.0
+95400.0 380000.0

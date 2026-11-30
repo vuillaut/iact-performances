@@ -1,0 +1,48 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - {name: energy, unit: TeV, datatype: float64}
+# - {name: value, unit: '', datatype: float64}
+# meta: !!omap
+# - iact_perf:
+#     analysis: lhaaso-design-mc
+#     conditions: {analysis_details: 'LHAASO-WCDA design simulation; the Science Book does not describe the simulation, the event selection
+#         or the PMT configuration of this figure', azimuth: unknown, cuts: unknown, moon: unknown, offset: unknown, zenith_range: unknown}
+#     configuration: wcda
+#     data_kind: monte_carlo
+#     definition: other
+#     energy_type: 'true'
+#     instrument: lhaaso
+#     label: LHAASO-WCDA gamma-ray energy resolution (design MC)
+#     notes: "The caption says the quantities vary 'with primary energy', hence true energy. Plotted as \u0394E/E; the source does not\
+#       \ define it (definition 'other'). Zenith range not given. The proton curve of the same panel is not extracted (not a gamma-ray\
+#       \ performance)."
+#     provenance: {location: 'Chapter 1, Fig. 26 (arXiv:1905.02773v4, page 16)', method: vector_figure, original_column: "\u0394E/E vs\
+#         \ E [ TeV ], upper right; legend Gamma"}
+#     quantity: energy_resolution
+#     schema_version: '0.2'
+# schema: astropy-2.0
+energy value
+0.317 1.14
+0.391 1.09
+0.48 1.06
+0.593 1.01
+0.733 0.974
+0.906 0.94
+1.12 0.9
+1.4 0.895
+1.74 0.838
+2.17 0.793
+2.71 0.768
+3.38 0.72
+4.24 0.695
+5.33 0.659
+6.71 0.632
+8.46 0.614
+10.7 0.58
+13.5 0.553
+17.1 0.511
+21.7 0.467
+27.7 0.414
+35.2 0.371
+45.0 0.33

@@ -6,8 +6,10 @@ instruments with full provenance.
 
 ## Scope
 
-- v1 covers IACTs. The schema is built to accept other instrument types later
-  (`type: IACT | WCD | space`).
+- v1 covers IACTs. The schema accepts other instrument types
+  (`type: IACT | WCD | space | other`); the first non-IACT instrument is
+  LHAASO (`type: other`, an air shower array with water Cherenkov and
+  scintillator detectors), added from its Science Book.
 - All usual IACT performance quantities: curves (differential and integral
   sensitivity, angular resolution, energy resolution and bias, effective area,
   ...) and scalars (energy threshold, field of view, ...).
@@ -142,6 +144,20 @@ their energies) and the module tests it by running ROOT again: a port of
 the file, and no knot set that differs by one vertex may. Points outside the
 frame change the drawing; the script carries them as a fitted certificate,
 never as values. Values keep 4 significant digits.
+
+Figures that a publisher redrew into the article page (CMYK colours, markers
+as filled paths, circles as Bezier curves, tick labels as text or as glyph
+outlines with no text) are read with `iact_perf.extract.pagefigure`: every
+`cm` is applied, so paths and texts come out in page coordinates, and text
+colours are read from the content stream to identify curves by their labels.
+Outlined tick labels cannot be read: the extraction script types them, and the
+module checks the typing against the glyphs (each label splits the glyph row
+into words of its number of characters, sits on a tick, and the same outline is
+never typed as two characters). That check does not pin the exponent of a
+`10^n` label, so a log axis with typed labels needs a check from elsewhere (a
+number of the text, the same curve in another figure). Values keep 3
+significant digits: the ticks of the redrawn plots carry the jitter of the
+original (up to 0.06 pt).
 
 Raster figures (bitmaps with exact colours, such as ROOT PNG plots in a Word
 PDF) are read with `iact_perf.extract.raster`: the bitmaps are taken out of the
