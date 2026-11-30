@@ -132,6 +132,17 @@ in a proceedings PDF, are read with `iact_perf.extract.rootgraph`: each
 side shorter than the marker). Coordinates have 0.001 pt resolution, so values
 keep 4 significant digits.
 
+ROOT graphs drawn as smooth curves (option `"C"`, no markers), written by TPDF
+or re-exported by Quartz, are read with `iact_perf.extract.rootsmooth`. ROOT
+draws the curve through the data points and writes a polyline with sample
+points between them, so the data points are a subset of the vertices. The
+extraction script proposes which (`shared_knots`: the curves of a figure share
+their energies) and the module tests it by running ROOT again: a port of
+`TGraphPainter::Smooth` and `TPad::PaintPolyLine` must redraw every vertex of
+the file, and no knot set that differs by one vertex may. Points outside the
+frame change the drawing; the script carries them as a fitted certificate,
+never as values. Values keep 4 significant digits.
+
 Raster figures (bitmaps with exact colours, such as ROOT PNG plots in a Word
 PDF) are read with `iact_perf.extract.raster`: the bitmaps are taken out of the
 PDF in memory, the axes are calibrated on the tick marks (both mirrored sides,

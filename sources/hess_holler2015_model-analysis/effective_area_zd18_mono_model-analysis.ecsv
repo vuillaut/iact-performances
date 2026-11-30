@@ -1,0 +1,43 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - {name: energy, unit: TeV, datatype: float64}
+# - {name: value, unit: m2, datatype: float64}
+# meta: !!omap
+# - iact_perf:
+#     analysis: model-analysis
+#     conditions:
+#       analysis_details: 'Model analysis (de Naurois & Rolland 2009) adapted to H.E.S.S. II: pixel-wise log-likelihood fit of the camera
+#         images to a semi-analytical shower model (Levenberg-Marquardt), giving the direction, energy, depth of first interaction and
+#         impact distance with event-wise uncertainties; gamma/hadron separation with the Shower Goodness, NSB rejection with the NSB
+#         Goodness. Stereoscopic events with CT5 are reconstructed both mono and stereo; the Combined mode keeps, for each event, the
+#         reconstruction with the smaller direction uncertainty Delta Dir.'
+#       azimuth: 180 deg (southward pointing)
+#       cuts: 'Table 1 (tab_cuts), Standard cuts, Mono: G_SG [-4,0.6], G_NSB > 32, T [-1.1,1.3], Delta Dir < 0.3 deg, theta^2 (deg^2)
+#         < 0.015'
+#       moon: unknown
+#       offset: 0.5 deg
+#       zenith_range: [18 deg, 18 deg]
+#     configuration: hess2_mono
+#     data_kind: monte_carlo
+#     definition: other
+#     energy_type: 'true'
+#     instrument: hess
+#     label: 'H.E.S.S. model analysis, Mono mode (CT5 only): effective area after cuts, 18 deg zenith'
+#     notes: Effective area after the selection cuts (caption) of the Standard cuts of each mode; the paper does not say whether the theta^2
+#       cut of Table 1 is applied, hence the definition 'other'. Points of a smooth ROOT curve (the knots of its polyline), see source.yaml.
+#     provenance: {location: 'Figure 4 (Aeff, file Aeff_Model_Modes_Final.pdf)', method: vector_figure, original_column: 'Effective Area
+#         [m2]; curve ''CT5 Mono'' of the legend'}
+#     quantity: effective_area
+#     schema_version: '0.2'
+# schema: astropy-2.0
+energy value
+0.08 3194.0
+0.125 17180.0
+0.2 27970.0
+0.3 32260.0
+0.5 40000.0
+0.8 45150.0
+1.25 47080.0
+2.0 43160.0
+3.0 33740.0
