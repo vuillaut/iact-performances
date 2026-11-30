@@ -1,0 +1,97 @@
+schema_version: "0.2"
+title: Photon Reconstruction for H.E.S.S. Using a Semi-Analytical Shower Model
+authors: ["Holler, M.", "Balzer, A.", "Chalmé-Calvet, R.", "de Naurois, M.", "Zaborov, D."]
+year: 2015
+doi: 10.22323/1.236.0980
+arxiv: "1509.02896"
+source_type: proceedings
+refereed: false
+instruments: [hess]
+reproducible: true
+notes: >-
+  ICRC 2015 proceedings (PoS(ICRC2015)980; the PoS title ends "...Using a
+  Semi-Analytical Model"), for the H.E.S.S. collaboration: the H.E.S.S. II
+  model analysis (de Naurois and Rolland 2009) in three modes, Mono (CT5
+  only), Stereo (CT1-5) and Combined (for each event the mono or stereo
+  reconstruction with the smaller direction uncertainty), with H.E.S.S. I
+  (CT1-4 Stereo) for comparison. Not refereed. Records are named
+  <quantity>_zd18[_50h]_mono|stereo|combined|hess1-stereo_model-analysis.
+
+  Extracted: Figure 4 (effective area after the Standard cuts, versus true
+  energy) and Figure 5 (differential sensitivity, 5 sigma in 50 h, versus
+  reconstructed energy), four curves each, for simulated point-like gamma
+  rays at 18 deg zenith, 180 deg azimuth and 0.5 deg wobble offset; the
+  sensitivity uses background events from observations at 12-22 deg zenith
+  (hence data_kind mixed). Figure 5 is stamped "H.E.S.S. Preliminary" and is
+  a slide re-exported by macOS Quartz; Figure 4 is also marked "H.E.S.S.
+  Preliminary". Cuts: Table 1 (tab_cuts), read from the LaTeX source, for the
+  three H.E.S.S. II modes; the paper does not give the cuts of the CT1-4
+  curves (cuts unknown). The cuts of the Combined mode are not optimised
+  (text).
+
+  How the values are read. The figures are ROOT graphs drawn with option
+  "C": smooth curves without markers. ROOT draws such a curve through the
+  data points (knots) and writes a polyline that holds the knots and sample
+  points of cubic arcs between them. extract.py reads the knots with
+  iact_perf.extract.rootsmooth, which ports ROOT 5.34 TGraphPainter::Smooth,
+  TGraph::Zero and TPad::PaintPolyLine to redraw the curves. Knots are the
+  vertices whose energy is shared with another curve of the figure, plus the
+  first vertex of a curve that starts inside the frame and the vertex on the
+  right frame edge. With these knots, ROOT's algorithm redraws every vertex
+  of the file (34-36 per effective area curve, 20-25 per sensitivity curve)
+  to 0.002-0.023 pt, while every knot set that differs by one vertex (an
+  interior knot dropped, or a vertex added on an arc whose end tangents do not
+  depend on a knot outside the frame) misses by at least 0.27 pt (effective
+  area) and 0.94 pt (sensitivity). The redraw needs the knots outside
+  the frame (below the y axis at low energy, beyond the x axis at high
+  energy) and the scale of each curve; extract.py holds them as fitted
+  certificates. They are not published values and are not extracted. The
+  effective area knots fall on 0.08, 0.125, 0.2, 0.3, 0.5, 0.8, 1.25, 2 and 3
+  TeV, the sensitivity knots on a grid of 5 per decade (as the text says).
+  Precision: 4 significant digits (the files keep 3 or 4 decimals of a point).
+
+  Not testable by the redraw: next to a knot outside the frame the drawing
+  cannot tell a knot from a sample point in general (the hidden knot absorbs
+  the difference): on each effective area curve, from where it enters the
+  frame to its second visible knot, and on every curve the last arc before
+  the right frame edge. A one-off scan of those vertices found that the one
+  or two vertices just after an effective area curve enters the frame, and on
+  CT1-5 Combined a vertex at 2.48 TeV, could be knots as well; the rule above
+  treats them as sample points because their energies are not on the grid
+  shared by the four curves. So a data point could be missing there, but no
+  extracted point is in doubt (dropping any knot breaks the redraw).
+
+  Points outside the axes: each effective area curve continues below the
+  frame (1e3 m2) at low energy and beyond 3 TeV; each sensitivity curve
+  continues beyond 10^0.5 TeV. Those points are not drawn and not extracted.
+  Each sensitivity curve starts 0.1 decade below its first point on the
+  5-per-decade grid (at 63 GeV for Mono and Combined, 100 GeV for CT1-5
+  Stereo, 158 GeV for CT1-4); the paper does not explain this point (the
+  lower edge of the first bin if the grid points are bin centres). It is a
+  knot of the drawn curve and is kept as drawn.
+
+  Unknown or unstated: whether the theta^2 cut is applied to the effective
+  area (definition other); the Moon/NSB conditions of the simulations; the
+  cuts of the CT1-4 curves. The sensitivity is plotted as dN/dE in
+  1/(cm2 s TeV) at the energy of each point, not as E^2 dN/dE.
+
+  Not extracted: the dashed 10 % and 1 % Crab lines of Figure 5 (reference
+  spectrum of MAGIC, Aleksic et al. 2015, not a performance; used to check
+  the calibration); the Crab Nebula results (7.47 h of 2014 data at 45-55 deg
+  zenith: significance map, Figure 2, and theta^2 distributions with event
+  statistics, Figure 3, observations of one source rather than performance
+  curves); the sketch of the analysis modes (Figure 1).
+
+  Checks (run at every extraction): the redraw and the one-vertex variants
+  above; the legend texts and axis titles; the Crab lines of Figure 5 equal
+  0.1 and 0.01 times the MAGIC log-parabola (f0, alpha, beta of its Table
+  tab:fit read from its LaTeX source, log10 form) to 2e-4 in log10 at every
+  vertex, which checks both axes; the effective area energies are round
+  numbers; the text. The text agrees with the figures except in one point:
+  "the Combined mode always performs at least as good as the Mono one" holds
+  at every grid point, but at the first point (63 GeV) the Combined
+  sensitivity is 9 % above (worse than) the Mono one. "Almost identical at E
+  >~ 300 GeV" (CT1-4 Stereo, CT1-5 Stereo, CT1-5 Combined effective areas)
+  holds to 20 % from 500 GeV to 3 TeV; at 300 GeV they differ by 27 %, at
+  200 GeV by a factor 2.7. No number of the text checks the y axis of Figure
+  4 beyond its minor tick marks.

@@ -24,8 +24,18 @@ configurations:
       telescopes
     mode: stereo
     n_telescopes: 5
+  - id: hess2_combined
+    description: >-
+      H.E.S.S. II five-telescope array (CT1-4 and CT5), combined analysis:
+      CT5 events are reconstructed monoscopically and, when at least two
+      telescopes triggered, also stereoscopically; for an event fitted both
+      ways, the reconstruction with the smaller direction uncertainty is kept
+      (Holler et al. 2015, model analysis)
+    mode: other
+    n_telescopes: 5
 references:
   - 10.22323/1.236.0826
+  - 10.22323/1.236.0980
 notes: >-
   A fifth telescope of about 600 m2 mirror area (CT5) was added to the centre
   of the four H.E.S.S. I telescopes, making H.E.S.S. II the first operational

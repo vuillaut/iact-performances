@@ -1,0 +1,44 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - {name: energy, unit: TeV, datatype: float64}
+# - {name: value, unit: 1 / (TeV s cm2), datatype: float64}
+# meta: !!omap
+# - iact_perf:
+#     analysis: model-analysis
+#     conditions:
+#       analysis_details: 'Model analysis (de Naurois & Rolland 2009) adapted to H.E.S.S. II: pixel-wise log-likelihood fit of the camera
+#         images to a semi-analytical shower model (Levenberg-Marquardt), giving the direction, energy, depth of first interaction and
+#         impact distance with event-wise uncertainties; gamma/hadron separation with the Shower Goodness, NSB rejection with the NSB
+#         Goodness. Stereoscopic events with CT5 are reconstructed both mono and stereo; the Combined mode keeps, for each event, the
+#         reconstruction with the smaller direction uncertainty Delta Dir. Gamma rays from simulations (point source); background events
+#         from observations at zenith angles between 12 and 22 deg.'
+#       azimuth: 180 deg (southward pointing)
+#       cuts: unknown
+#       moon: unknown
+#       offset: 0.5 deg
+#       zenith_range: [18 deg, 18 deg]
+#     configuration: hess1_stereo
+#     data_kind: mixed
+#     energy_integration: differential
+#     energy_type: reconstructed
+#     instrument: hess
+#     label: 'H.E.S.S. model analysis, CT1-4 Stereo (H.E.S.S. I): differential sensitivity, 50 h, 18 deg zenith'
+#     notes: Minimum flux dN/dE for a 5 sigma detection (N_gamma / sqrt(N_bkg)) in 50 h in each bin of reconstructed energy, as plotted
+#       (1/(cm2 s TeV) at the energy of the point). Points of a smooth ROOT curve (the knots of its polyline), see source.yaml.
+#     observation_time: 50 h
+#     provenance: {location: 'Figure 5 (Diff_Sens, file Sens_Model_Modes_wCT14_Final.pdf)', method: vector_figure, original_column: 'dN/dE
+#         [1/(cm2 s TeV)]; curve ''CT1-4 Stereo'' of the legend'}
+#     quantity: sensitivity
+#     schema_version: '0.2'
+#     sensitivity_criteria: {bins_per_decade: 5.0, min_excess: 10.0, min_signal_to_background: 0.05, significance: 5.0, significance_formula: excess_over_sqrt_background}
+# schema: astropy-2.0
+energy value
+0.1585 6.632e-11
+0.1995 2.782e-11
+0.3162 4.894e-12
+0.5012 1.679e-12
+0.7943 5.575e-13
+1.259 2.181e-13
+1.995 8.429e-14
+3.162 4.878e-14
