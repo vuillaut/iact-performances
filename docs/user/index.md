@@ -119,6 +119,9 @@ guesses it. Physical values are strings with a unit, such as `"50 h"` or
   and why some records refuse.
 - [Compare results fairly](how-to/compare.md): check the conditions that make
   two curves comparable, or not.
+- [Draw the CTAO sensitivity comparison](how-to/sensitivity-comparison.md):
+  the 50 h differential sensitivities of CTAO and other instruments on one
+  figure.
 - [Cite a value](how-to/cite.md): find the source, the table or figure, and
   the citation.
 - [Use the data without the library](how-to/without-python.md): ECSV files,

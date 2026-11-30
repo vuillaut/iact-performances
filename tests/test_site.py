@@ -77,6 +77,9 @@ def test_build_project(tmp_path):
         "user/index.md",
         "user/how-to/compare.md",
         "user/api.md",
+        "user/how-to/sensitivity-comparison.md",
+        # made at build time by the page's own code
+        "user/how-to/sensitivity_comparison_50h.png",
     ):
         assert (docs / page).exists(), page
     for slug in iact_perf.load().sources:
