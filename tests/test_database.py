@@ -146,3 +146,53 @@ def test_observed_crab_cannot_be_converted(db):
     assert db.convert(rec, "CU")["value"][0].unit == u.Unit("CU")  # same family: fine
     with pytest.raises(NoCrabModel, match="observed Crab"):
         db.convert(rec, "erg cm-2 s-1")
+
+
+@pytest.mark.parametrize(
+    "method, mapping, key, count",
+    [
+        (
+            "sources_table",
+            "sources",
+            "slug",
+            lambda db, k: len(db.query(source=k, include_superseded=True)),
+        ),
+        (
+            "instruments_table",
+            "instruments",
+            "id",
+            lambda db, k: len(db.query(instrument=k, include_superseded=True)),
+        ),
+        (
+            "analyses_table",
+            "analyses",
+            "id",
+            lambda db, k: len(db.query(analysis=k, include_superseded=True)),
+        ),
+        (
+            "crab_spectra_table",
+            "crab_spectra",
+            "id",
+            lambda db, k: len(db.query(crab_reference=k, include_superseded=True)),
+        ),
+    ],
+)
+def test_overview_tables(db, method, mapping, key, count):
+    table = getattr(db, method)()
+    entries = getattr(db, mapping)
+    assert len(table) == len(entries) > 0
+    assert list(table[key]) == list(entries)
+    for row in table:
+        assert row["records"] == count(db, row[key])
+    assert sum(table["records"]) <= len(db.records)
+    if method == "sources_table":
+        assert all(url.startswith("https://") for url in table["url"])
+
+
+def test_short_authors():
+    from iact_perf.database import _short_authors
+
+    assert _short_authors(["Holler, M.", "Berge, D.", "Blackwood, M."]) == "Holler et al."
+    assert _short_authors(["Parsons, R. D.", "Hinton, J. A."]) == "Parsons & Hinton"
+    assert _short_authors(["Park, N.", "et al."]) == "Park et al."
+    assert _short_authors(["CTAO"]) == "CTAO"
