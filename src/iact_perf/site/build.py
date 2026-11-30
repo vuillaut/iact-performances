@@ -179,7 +179,7 @@ the API.
 ## Contribute
 
 Know a published performance that is missing? Found a value that does not
-match its paper? Tell us, it takes two minutes. Or add the source yourself:
+match its paper? Tell us, or add the source yourself:
 the [contribution guide](contribute/index.md) walks you through it.
 
 [Report a wrong value]({repo}/issues/new?template=wrong-value.yml){{ .md-button }}

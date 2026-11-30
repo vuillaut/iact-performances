@@ -4,14 +4,12 @@ This database is only as good as the people who check it. If you work on
 Cherenkov telescopes, you know performance numbers we do not have, and you
 may spot a value we got wrong. Both help.
 
-You need a GitHub account. Pick what fits the time you have:
+You need a GitHub account. You can:
 
-| You have | You can |
-|---|---|
-| 2 minutes | [Report a wrong value](https://github.com/vuillaut/iact-performances/issues/new?template=wrong-value.yml) |
-| 5 minutes | [Suggest a source](https://github.com/vuillaut/iact-performances/issues/new?template=new-source.yml) we should add |
-| an afternoon | [Add a source yourself](#add-a-source) with a pull request |
-| some Python | [Improve the code or the docs](#improve-the-code-or-the-docs) |
+- [Report a wrong value](https://github.com/vuillaut/iact-performances/issues/new?template=wrong-value.yml)
+- [Suggest a source](https://github.com/vuillaut/iact-performances/issues/new?template=new-source.yml) we should add
+- [Add a source yourself](#add-a-source) with a pull request
+- [Improve the code or the docs](#improve-the-code-or-the-docs)
 
 ## Report a wrong value
 
