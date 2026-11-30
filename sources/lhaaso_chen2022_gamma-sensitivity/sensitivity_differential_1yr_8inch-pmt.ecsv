@@ -1,0 +1,42 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - {name: energy, unit: GeV, datatype: float64}
+# - {name: value, unit: erg / (s cm2), datatype: float64}
+# meta: !!omap
+# - iact_perf:
+#     analysis: lhaaso-design-mc
+#     conditions: {analysis_details: 'One curve combining the WCDA sensitivity (about 0.3-10 TeV) and the KM2A sensitivity (above 10 TeV),
+#         for a Crab-like point source; the KM2A part refers to Cui et al. 2014 (Astropart. Phys. 54, 86)', azimuth: unknown, cuts: unknown,
+#       moon: unknown, offset: unknown, zenith_range: unknown}
+#     configuration: wcda-km2a_8inch-pmt
+#     data_kind: monte_carlo
+#     energy_integration: differential
+#     energy_type: unknown
+#     instrument: lhaaso
+#     label: LHAASO (WCDA + KM2A) differential sensitivity in 1 yr, 8 inch PMTs in WCDA (design MC)
+#     notes: 'Plotted as E^2 dN/dE in erg cm-2 s-1 at the vertices of a line without markers. Chapter 3 Fig. 10 shows the same figure
+#       and says the dashed line is the 8 inch PMT configuration of WCDA and the solid line the 20 inch one, below 300 GeV. Criteria from
+#       the text of the same section: each energy decade divided into 4 bins, 5 standard deviations per bin and at least 10 events; in
+#       the background free regime (above about 150 TeV) only the 10 events. The text gives them in the paragraph on the KM2A background
+#       rejection; it does not say whether the WCDA part uses the same. The curve is a polyline whose vertices are not on a 4 per decade
+#       grid. Zenith range not given (the efficiency study of Fig. 2 uses Crab transits at 8-45 deg zenith).'
+#     observation_time: 1 yr
+#     provenance: {location: 'Chapter 2, Fig. 1 (arXiv:1905.02773v4, page 44)', method: vector_figure, original_column: "E^2 dN/dE (erg\
+#         \ cm-2 s-1) vs E (GeV); dashed red line labelled '8\u201D PMT'"}
+#     quantity: sensitivity
+#     schema_version: '0.2'
+#     sensitivity_criteria: {bins_per_decade: 4.0, min_excess: 10.0, min_signal_to_background: unknown, significance: 5.0, significance_formula: unknown}
+# schema: astropy-2.0
+energy value
+153.0 3.76e-11
+194.0 1.97e-11
+281.0 9.53e-12
+376.0 5.82e-12
+562.0 3.06e-12
+902.0 1.44e-12
+1530.0 1.09e-12
+2660.0 5.92e-13
+4570.0 5.07e-13
+8530.0 4.55e-13
+15900.0 4.67e-13

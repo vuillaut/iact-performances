@@ -1,0 +1,45 @@
+schema_version: "0.2"
+id: lhaaso
+name: LHAASO
+type: other
+site:
+  name: Mt. Haizi, Daocheng, Sichuan, China
+  # 29 deg 21' 27.56" N, 100 deg 08' 19.66" E (Ma et al. 2022, abstract)
+  latitude: 29.357656 deg
+  longitude: 100.138794 deg
+  altitude: 4410 m
+configurations:
+  - id: wcda
+    description: >-
+      Water Cherenkov Detector Array (WCDA): 3,120 water Cherenkov detectors
+      of 5 m x 5 m in three pools of 4.4 m water depth, two of 150 m x 150 m
+      (900 detectors each) and one of 300 m x 110 m (1,320 detectors),
+      78,000 m2 in total. Each detector has a large PMT for timing and a
+      small one (1.5 inch) for the pulse height. Ma et al. 2022 give the
+      large PMT as 8 inch for the first pool; the WCDA upgrade plan replaces
+      it by a 20 inch PMT in the second and third pools.
+    mode: array
+  - id: wcda-km2a_20inch-pmt
+    description: >-
+      The two gamma-ray arrays combined: WCDA (below about 10 TeV) and KM2A
+      (above), with the upgraded WCDA (20 inch PMTs in the second and third
+      pools, 8 inch in the first). KM2A is a 1.3 km2 array of 1 m2
+      electromagnetic particle detectors (ED) on a 15 m triangular grid and
+      36 m2 muon detectors (MD) on a 30 m grid.
+    mode: array
+  - id: wcda-km2a_8inch-pmt
+    description: >-
+      WCDA and KM2A combined, as above, with 8 inch PMTs in all three WCDA
+      pools (the original design).
+    mode: array
+references:
+  - 10.1088/1674-1137/ac3fa6
+notes: >-
+  Extensive air shower observatory, not an imaging atmospheric Cherenkov
+  telescope: KM2A (scintillator electromagnetic detectors and water
+  Cherenkov muon detectors), WCDA (water Cherenkov detectors), 18
+  wide-field air Cherenkov telescopes (WFCTA, for cosmic rays) and the
+  proposed ENDA. Hence type "other". The configurations differ in the WCDA
+  PMTs, which matter below about 300 GeV. Construction and operation dates
+  are not given in the sources ingested so far and are left out (the
+  first WCDA pool was in operation from April 2019, Science Book chapter 3).

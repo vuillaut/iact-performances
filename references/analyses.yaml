@@ -175,3 +175,17 @@ analyses:
     references:
       - https://arxiv.org/abs/physics/0703039
       - 10.22323/1.236.0771
+
+  - id: lhaaso-design-mc
+    name: LHAASO design simulations (Science Book)
+    description: >-
+      Monte Carlo predictions of the LHAASO gamma-ray performance made for
+      the design of the observatory, as summarised in the LHAASO Science Book
+      (2021 edition, Chin. Phys. C 46, 030001-030007): WCDA effective area and
+      resolutions, and the combined WCDA + KM2A sensitivity, whose KM2A part
+      comes from the KM2A simulation of Cui et al. 2014. Not the performance
+      measured with the operating arrays.
+    references:
+      - 10.1088/1674-1137/ac3fa6
+      - 10.1088/1674-1137/ac3fa8
+      - 10.1016/j.astropartphys.2013.11.003

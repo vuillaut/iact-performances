@@ -1,0 +1,65 @@
+schema_version: "0.2"
+title: "Chapter 2 Galactic Gamma-ray Sources"
+authors: ["Chen, Y.", "Bi, X.-J.", "Fang, K.", "et al."]
+year: 2022
+doi: 10.1088/1674-1137/ac3fa8
+arxiv: "1905.02773"
+source_type: article
+refereed: true
+instruments: [lhaaso]
+reproducible: true
+notes: >-
+  Chapter 2 of the LHAASO Science Book, 2021 edition (Chin. Phys. C 46,
+  030002), posted with the other chapters as arXiv:1905.02773v4. That e-print
+  is a PDF only, and chapter 2 appears in it in a preprint layout ("Vol. xx,
+  No. x (2021)"), not the published one: the values come from the arXiv PDF
+  (page 44); the journal version was not compared.
+
+  Extracted: Fig. 1 (Sec. 1.1, "LHAASO sensitivity to gamma-rays"), the
+  differential sensitivity of LHAASO in one year for a Crab-like point source,
+  E^2 dN/dE in erg cm-2 s-1 versus E in GeV: one curve combining WCDA (about
+  0.3-10 TeV) and KM2A (above 10 TeV, after Cui et al. 2014). Two records:
+  the solid red line (labelled "LHAASO" and "20” PMT", 21 vertices, 30 GeV to
+  1 PeV) and the dashed red line (labelled "8” PMT", 11 vertices, 153 GeV to
+  15.9 TeV). Fig. 10 of Chapter 3 is the same figure; its caption says the
+  dashed line is the WCDA configuration with 8 inch PMTs and the solid line
+  the one with 20 inch PMTs, below 300 GeV.
+
+  How the values are read. The figure is drawn into the page (CMYK); the
+  curves are polylines without markers, and their vertices are the values.
+  Tick labels and curve labels are text: extract.py calibrates both axes on
+  the labelled decades with iact_perf.extract.pagefigure, and identifies the
+  curves by the colour of their labels and by which curve starts next to
+  each PMT label. The ticks of the original plot are off their ideal
+  positions by up to 0.06 pt (0.002 dex), hence 3 significant digits.
+
+  Points dropped: the last vertex of the solid line, on the right edge of the
+  frame (10^6.04 GeV), where the line is clipped.
+
+  Metadata. Observation time: one year (text). Criteria: the text of the same
+  section says that "the flux has been evaluated by dividing each energy
+  decade into 4 bins, and requiring a statistical significance of 5 standard
+  deviations per bin and a minimum number of 10 events", only the 10 events
+  in the background-free regime (above about 150 TeV). These sentences close
+  the paragraph on the KM2A background rejection; I applied them to the whole
+  curve, but the text does not say whether the WCDA part uses the same
+  criteria. Significance formula, minimum signal/background, zenith range and
+  energy type are not given (unknown).
+
+  Not extracted: the curves of HAWC, MAGIC, CTA and Fermi-LAT and the Crab
+  lines drawn for comparison (other sources, or references); Fig. 2
+  (detection efficiency of gamma rays and protons, not a schema quantity);
+  Chapter 3 Fig. 9, the integrated sensitivity of LHAASO, whose observation
+  time is not stated (the schema needs one); the sensitivity curves of later
+  chapters (Chapter 2 Fig. 20, extended sources; Chapter 3 Fig. 14, GRBs;
+  Chapter 4 Fig. 23), which are drawn for specific science cases.
+
+  Checks (run at every extraction): tick checks as above; Chapter 3 Fig. 10,
+  drawn again at another scale and in RGB, gives the same values to 0.002 dex
+  at every vertex; the text gives the minimum flux at 100 TeV as about 3e-18
+  cm-2 s-1 TeV-1 (the curve gives 2.8e-18) and at 1 PeV as about 1e-19 (1.6e-19
+  at the last vertex, 1.01 PeV). The text also says the sensitivity is "less
+  than 3% of the Crab flux in the energy range 1-5 TeV and about 10% Crab
+  around 100 TeV". Against the Crab lines of the figure (index 2.6), the curve
+  is 2-3 % Crab from 1 to 5 TeV, as the text says, but 1.7 % Crab at 100 TeV,
+  not 10 %. Not resolved (not an automated check).

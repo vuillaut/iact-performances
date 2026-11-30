@@ -39,17 +39,28 @@ def download_source(arxiv_id: str, cache_dir: Path | None = None) -> Path:
     return path
 
 
+def _single_name(data: bytes) -> str:
+    """Name given to the file of a single-file e-print: a PDF or a ``.tex``."""
+    return "main.pdf" if data.startswith(b"%PDF") else "main.tex"
+
+
+def _eprint_bytes(eprint: Path) -> bytes:
+    data = Path(eprint).read_bytes()
+    return gzip.decompress(data) if data[:2] == b"\x1f\x8b" else data
+
+
 def read_tex_files(eprint: Path) -> dict[str, str]:
     """Return ``{name: content}`` for every ``.tex`` file of a downloaded e-print.
 
-    An e-print is either a gzipped tarball or a single gzipped ``.tex`` file.
+    An e-print is either a gzipped tarball or a single gzipped file: a ``.tex``
+    or, when the authors submitted only a PDF, a PDF (then there is no LaTeX).
     """
-    data = Path(eprint).read_bytes()
-    if data[:2] == b"\x1f\x8b":
-        data = gzip.decompress(data)
+    data = _eprint_bytes(eprint)
     try:
         tar = tarfile.open(fileobj=io.BytesIO(data))  # noqa: SIM115 (closed below)
     except tarfile.ReadError:
+        if _single_name(data) == "main.pdf":
+            return {}
         return {"main.tex": data.decode("utf-8", errors="replace")}
     out = {}
     with tar:
@@ -62,11 +73,18 @@ def read_tex_files(eprint: Path) -> dict[str, str]:
 
 
 def read_file(arxiv_id: str, name: str, cache_dir: Path | None = None) -> bytes:
-    """Bytes of one file (a figure, a data file) of an arXiv e-print, read in memory."""
-    data = Path(download_source(arxiv_id, cache_dir)).read_bytes()
-    if data[:2] == b"\x1f\x8b":
-        data = gzip.decompress(data)
-    with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+    """Bytes of one file (a figure, a data file) of an arXiv e-print, read in memory.
+
+    A single-file e-print has one file, named as :func:`list_files` lists it.
+    """
+    data = _eprint_bytes(download_source(arxiv_id, cache_dir))
+    try:
+        tar = tarfile.open(fileobj=io.BytesIO(data))  # noqa: SIM115 (closed below)
+    except tarfile.ReadError:
+        if name != _single_name(data):
+            raise KeyError(f"{name} not in the arXiv source of {arxiv_id}") from None
+        return data
+    with tar:
         try:
             member = tar.getmember(name)
         except KeyError:
@@ -78,15 +96,17 @@ def read_file(arxiv_id: str, name: str, cache_dir: Path | None = None) -> bytes:
 
 
 def list_files(arxiv_id: str, cache_dir: Path | None = None) -> list[str]:
-    """Names of the files of an arXiv e-print, to explore it without unpacking."""
-    data = Path(download_source(arxiv_id, cache_dir)).read_bytes()
-    if data[:2] == b"\x1f\x8b":
-        data = gzip.decompress(data)
+    """Names of the files of an arXiv e-print, to explore it without unpacking.
+
+    A single-file e-print is listed as ``main.pdf`` (a PDF-only submission) or
+    ``main.tex``.
+    """
+    data = _eprint_bytes(download_source(arxiv_id, cache_dir))
     try:
         with tarfile.open(fileobj=io.BytesIO(data)) as tar:
             return sorted(m.name for m in tar.getmembers() if m.isfile())
     except tarfile.ReadError:
-        return ["main.tex"]
+        return [_single_name(data)]
 
 
 def get_tex(arxiv_id: str, name: str | None = None, cache_dir: Path | None = None) -> str:
