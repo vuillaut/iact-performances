@@ -110,10 +110,13 @@ instrument of the CTAO figure.
 - **Not in the database**: Fermi-LAT (10 years, two sky positions), HAWC
   (5 years), LHAASO (1 year) and LACT (50 h, 32 telescopes). Add a source for
   each to complete the figure.
-- **H.E.S.S.**: the CTAO figure does not say which H.E.S.S. curve it uses.
-  Here it is the H.E.S.S. I (CT1-4 stereo) model analysis of Holler et al.
-  2015, at 18° zenith. The same source has H.E.S.S. II mono, stereo and
-  combined curves: swap the record id to show them.
+- **H.E.S.S.**: the CTAO performance page describes its curve as
+  "preliminary sensitivity curves for H.E.S.S.-I (stereo reconstruction),
+  based on/adapted from Holler et al. 2015". Here it is the published
+  H.E.S.S. I (CT1-4 stereo) curve of that paper, model analysis at 18°
+  zenith. Since CTAO adapted it, the two may not match exactly. The same
+  source has H.E.S.S. II mono, stereo and combined curves: swap the record
+  id to show them.
 - **MAGIC** is not in the CTAO figure. It is added here because the database
   has its 50 h curve in absolute flux (Aleksić et al. 2016, Crab data at
   0–30° zenith).
