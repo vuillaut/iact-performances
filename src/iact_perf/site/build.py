@@ -3,9 +3,10 @@
 ``build(root, out)`` writes ``out/zensical.toml`` and ``out/docs/``: a home page,
 the comparison page, the user guide (``docs/user/`` of the repository, plus an
 API reference generated from the code), one page per source and per
-instrument, the analyses, the design and contribution docs, the JSON export
-and the record files. Then
-``zensical build -f out/zensical.toml`` makes the static site in ``out/site/``.
+instrument, the analyses, the contribution guide (``CONTRIBUTING.md`` and the
+ingestion procedure ``AGENTS.md``), the design notes, the JSON export and the
+record files. Then ``zensical build -f out/zensical.toml`` makes the static
+site in ``out/site/``.
 """
 
 from __future__ import annotations
@@ -52,6 +53,16 @@ DEFAULT_CURVES = [
 
 PLOTLY = "https://cdn.plot.ly/plotly-2.35.2.min.js"
 
+#: Repository used for the issue links when ``build`` gets no ``repo_url``.
+REPO_URL = "https://github.com/vuillaut/iact-performances"
+
+#: Links of CONTRIBUTING.md (relative to the repository) rewritten for its
+#: place on the website, ``contribute/index.md``.
+_CONTRIBUTING_LINKS = {
+    "](AGENTS.md)": "](ingestion.md)",
+    "](docs/design.md)": "](../about/design.md)",
+}
+
 
 def _cell(text) -> str:
     """Text safe for a markdown table cell."""
@@ -82,6 +93,7 @@ def _authors(src) -> str:
 def build(root: Path | None = None, out: Path = Path("build/site"), repo_url: str | None = None):
     root = Path(root) if root else default_root()
     out = Path(out)
+    repo = (repo_url or REPO_URL).rstrip("/")
     docs = out / "docs"
     if docs.exists():
         shutil.rmtree(docs)
@@ -94,26 +106,34 @@ def build(root: Path | None = None, out: Path = Path("build/site"), repo_url: st
         (docs / "assets").mkdir(exist_ok=True)
         (docs / "assets" / name).write_text((assets / name).read_text())
 
-    (docs / "index.md").write_text(_home(db))
+    (docs / "index.md").write_text(_home(db, repo))
     (docs / "compare.md").write_text(_compare())
-    _sources(db, root, docs)
+    _sources(db, root, docs, repo)
     _instruments(db, docs)
     (docs / "analyses.md").write_text(_analyses(db))
     _user_guide(root, docs)
-    (docs / "about").mkdir()
-    for name, target in (("docs/design.md", "design.md"), ("AGENTS.md", "contributing.md")):
+    for name, target in (
+        ("docs/design.md", "about/design.md"),
+        ("CONTRIBUTING.md", "contribute/index.md"),
+        ("AGENTS.md", "contribute/ingestion.md"),
+    ):
         src = root / name
         if src.exists():
-            (docs / "about" / target).write_text(src.read_text())
+            text = src.read_text()
+            if name == "CONTRIBUTING.md":
+                for old, new in _CONTRIBUTING_LINKS.items():
+                    text = text.replace(old, new)
+            (docs / target).parent.mkdir(exist_ok=True)
+            (docs / target).write_text(text)
 
-    (out / "zensical.toml").write_text(_zensical_toml(db, repo_url, _user_nav(root)))
+    (out / "zensical.toml").write_text(_zensical_toml(db, repo, _user_nav(root)))
     return summary
 
 
 # --------------------------------------------------------------------------- pages
 
 
-def _home(db: Database) -> str:
+def _home(db: Database, repo: str) -> str:
     counts = Counter((r.meta.instrument, r.meta.quantity) for r in db.records)
     quantities = sorted({q for _, q in counts}, key=list(QUANTITY_NAMES).index)
     rows = [
@@ -131,6 +151,7 @@ conditions it was obtained under and where it was taken from.
 [Compare curves](compare.md){{ .md-button .md-button--primary }}
 [Browse the sources](sources/index.md){{ .md-button }}
 [User guide](user/index.md){{ .md-button }}
+[Contribute](contribute/index.md){{ .md-button }}
 
 **{len(db.records)} records** from **{len(db.sources)} sources**, {len(db.instruments)} instruments,
 {len(db.analyses)} analyses.
@@ -154,6 +175,16 @@ recs[0].table  # astropy QTable, values as published
 Each source page links its records as ECSV files. The [user guide](user/index.md)
 shows how to query, plot, convert Crab units and compare records, and lists
 the API.
+
+## Contribute
+
+Know a published performance that is missing? Found a value that does not
+match its paper? Tell us, or add the source yourself:
+the [contribution guide](contribute/index.md) walks you through it.
+
+[Report a wrong value]({repo}/issues/new?template=wrong-value.yml){{ .md-button }}
+[Suggest a source]({repo}/issues/new?template=new-source.yml){{ .md-button }}
+[Add a source yourself](contribute/index.md#add-a-source){{ .md-button }}
 
 ## Cite
 
@@ -196,7 +227,7 @@ Crab spectrum of their source (noted under the plot).
 """
 
 
-def _sources(db: Database, root: Path, docs: Path) -> None:
+def _sources(db: Database, root: Path, docs: Path, repo: str) -> None:
     folder = docs / "sources"
     folder.mkdir()
     rows = []
@@ -213,14 +244,14 @@ def _sources(db: Database, root: Path, docs: Path) -> None:
         data_dir.mkdir(parents=True)
         for p in sorted((root / "sources" / slug).glob("*.ecsv")):
             shutil.copy2(p, data_dir / p.name)
-        (folder / f"{slug}.md").write_text(_source_page(db, slug, src, recs))
+        (folder / f"{slug}.md").write_text(_source_page(db, slug, src, recs, repo))
     (folder / "index.md").write_text(
         "# Sources\n\n"
         + _table(["Title", "Authors", "Year", "Type", "Instruments", "Records"], rows)
     )
 
 
-def _source_page(db, slug, src, recs) -> str:
+def _source_page(db, slug, src, recs, repo) -> str:
     lines = [f"# {src.title}\n", f"{', '.join(src.authors)} ({src.year}). {_source_link(src)}\n"]
     facts = [
         ["Type", src.source_type + (" (refereed)" if src.refereed else "")],
@@ -260,6 +291,13 @@ def _source_page(db, slug, src, recs) -> str:
         _table(["Record (ECSV)", "Quantity", "Definition", "Configuration", "Analysis",
                 "Zenith", "Time", "Moon", "Points"], rows)
     )  # fmt: skip
+    report = f"{repo}/issues/new?template=wrong-value.yml&source={slug}"
+    lines.append(
+        '\n!!! tip "Found a problem?"\n'
+        "    If a value or a condition here does not match the publication, "
+        f"[report it]({report}): the form already names this source. "
+        "See [how to contribute](../contribute/index.md) for other ways to help.\n"
+    )
     return "\n".join(lines)
 
 
@@ -342,7 +380,7 @@ def _nav_name(db: Database, slug: str) -> str:
     return f"{name} {who} {topic}"
 
 
-def _zensical_toml(db: Database, repo_url: str | None, user_nav: list[dict]) -> str:
+def _zensical_toml(db: Database, repo: str, user_nav: list[dict]) -> str:
     import tomli_w
 
     sources = sorted(db.sources.items(), key=lambda kv: (-kv[1].year, kv[0]))
@@ -360,12 +398,18 @@ def _zensical_toml(db: Database, repo_url: str | None, user_nav: list[dict]) -> 
             {"Home": "index.md"},
             {"Compare": "compare.md"},
             {"User guide": user_nav},
-            {"Sources": [{"All sources": "sources/index.md"}]
-             + [{_nav_name(db, slug): f"sources/{slug}.md"} for slug, _ in sources]},
-            {"Instruments": [{db.instruments[i].name: f"instruments/{i}.md"}
-                             for i in sorted(db.instruments)]},
-            {"Analyses": "analyses.md"},
-            {"About": [{"Design": "about/design.md"}, {"Contributing": "about/contributing.md"}]},
+            # with navigation.sections, top-level groups are always expanded;
+            # nested ones start collapsed, so the long lists go one level down
+            {"Browse": [
+                {"Sources": [{"All sources": "sources/index.md"}]
+                 + [{_nav_name(db, slug): f"sources/{slug}.md"} for slug, _ in sources]},
+                {"Instruments": [{db.instruments[i].name: f"instruments/{i}.md"}
+                                 for i in sorted(db.instruments)]},
+                {"Analyses": "analyses.md"},
+            ]},
+            {"Contribute": [{"How to contribute": "contribute/index.md"},
+                            {"Add a source, step by step": "contribute/ingestion.md"}]},
+            {"About": [{"Design": "about/design.md"}]},
         ],
         # no navigation.instant: the comparison page runs its own scripts on load
         "theme": {
@@ -384,6 +428,5 @@ def _zensical_toml(db: Database, repo_url: str | None, user_nav: list[dict]) -> 
             "toc": {"permalink": True}, "pymdownx.details": {}, "pymdownx.superfences": {},
         },
     }  # fmt: skip
-    if repo_url:
-        project["repo_url"] = repo_url
+    project["repo_url"] = repo
     return tomli_w.dumps({"project": project})

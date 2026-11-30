@@ -73,10 +73,11 @@ uv run iact-perf site --serve     # http://127.0.0.1:8000, comparison page under
 database; the `Website` workflow publishes it on GitHub Pages at every push
 to `main`.
 
-## Contributing a source
+## Contributing
 
-See [AGENTS.md](AGENTS.md): the step-by-step ingestion procedure, written for
-humans and coding agents alike. Start with `uv run iact-perf new <slug>`.
+Report a wrong value, suggest a source, add one yourself or improve the code:
+see [CONTRIBUTING.md](CONTRIBUTING.md). The step-by-step ingestion procedure
+is in [AGENTS.md](AGENTS.md), written for humans and coding agents alike.
 
 ## Licence
 
