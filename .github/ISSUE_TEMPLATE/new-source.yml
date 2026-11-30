@@ -1,0 +1,34 @@
+name: Suggest a source
+description: A publication or a data release with performance values the database does not have.
+title: "[new source] "
+labels: ["new source"]
+body:
+  - type: input
+    id: reference
+    attributes:
+      label: DOI, arXiv id or URL
+    validations:
+      required: true
+  - type: input
+    id: instrument
+    attributes:
+      label: Instrument
+      description: e.g. CTAO, LST-1, MAGIC, H.E.S.S., VERITAS.
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Which values
+      description: The tables or figures that matter, and the quantities (sensitivity, angular resolution, ...).
+  - type: textarea
+    id: replaces
+    attributes:
+      label: Does it replace an older result?
+      description: If a source in the database is superseded by this one, name it.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I can add it myself with a pull request (see CONTRIBUTING.md).

@@ -1,0 +1,35 @@
+name: Wrong value
+description: A record does not match its publication, or its metadata is wrong.
+title: "[wrong value] "
+labels: ["data error"]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: The source slug, as shown on its page (e.g. magic_aleksic2016_performance-upgrade).
+    validations:
+      required: true
+  - type: input
+    id: record
+    attributes:
+      label: Record
+      description: The record id (file name without .ecsv). Leave empty if the problem is the whole source.
+  - type: textarea
+    id: publication
+    attributes:
+      label: What the publication says
+      description: Table or figure number, page, and the value or condition as printed.
+    validations:
+      required: true
+  - type: textarea
+    id: database
+    attributes:
+      label: What the database says
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: An erratum, a newer version, how you noticed.

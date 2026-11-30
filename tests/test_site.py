@@ -73,7 +73,9 @@ def test_build_project(tmp_path):
         "compare.md",
         "analyses.md",
         "sources/index.md",
-        "about/contributing.md",
+        "about/design.md",
+        "contribute/index.md",
+        "contribute/ingestion.md",
         "user/index.md",
         "user/how-to/compare.md",
         "user/api.md",
@@ -86,6 +88,18 @@ def test_build_project(tmp_path):
         assert (docs / "sources" / f"{slug}.md").exists()
         assert list((docs / "data" / "sources" / slug).glob("*.ecsv"))
     assert (docs / "assets" / "compare.js").exists()
+    # long lists sit one level down, where the navigation starts collapsed
+    top = [next(iter(item)) for item in config["nav"]]
+    assert "Sources" not in top and "Instruments" not in top
+    browse = [next(iter(item)) for item in config["nav"][top.index("Browse")]["Browse"]]
+    assert browse[:2] == ["Sources", "Instruments"]
+    # contribution: a menu, links fixed for the website, a report link per source
+    assert "Contribute" in top
+    guide = (docs / "contribute" / "index.md").read_text()
+    assert "](ingestion.md)" in guide and "](AGENTS.md)" not in guide
+    slug = "magic_aleksic2016_performance-upgrade"
+    page = (docs / "sources" / f"{slug}.md").read_text()
+    assert f"issues/new?template=wrong-value.yml&source={slug}" in page
     # the script must go through extra_javascript: a <script src> written in
     # compare.md was resolved outside the site when it is served under a
     # subpath (GitHub Pages)
